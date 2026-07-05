@@ -114,4 +114,49 @@ on conflict (id) do update set
 (21, 'movie', 'Interstellar', array['Sci-Fi','Adventure'], 2014, 95, '2h 49m', null, 'moon', array['Sci-Fi'], 'Explorers travel through a wormhole to save humanity.', 'zSWdZVtXT7E', 'Warner Bros.', 6),
 (22, 'movie', 'Avengers: Endgame', array['Action','Sci-Fi'], 2019, 95, '3h 1m', null, 'zap', array['Marvel'], 'The Avengers assemble for one final battle.', 'TcMBFSGVi1c', 'Marvel Studios', 2)
 on conflict (id) do update set type=excluded.type,name=excluded.name,genre=excluded.genre,year=excluded.year,match=excluded.match,duration=excluded.duration,episodes=excluded.episodes,glyph=excluded.glyph,tags=excluded.tags,syn=excluded.syn,youtube_id=excluded.youtube_id,studio=excluded.studio,palette_seed=excluded.palette_seed;
+INSERT INTO public.titles (
+  id, type, name, genre, year, match, duration, episodes,
+  glyph, tags, syn, youtube_id, studio, palette_seed
+)
+VALUES
+(18,'anime','Naruto',ARRAY['Action','Adventure'],2002,96,NULL,'220 Episodes','leaf',ARRAY['Ninja','Shonen','Adventure'],'A young ninja dreams of becoming Hokage while earning the respect of his village.','-G9BqkgZXRA','Studio Pierrot',1),
+
+(19,'anime','Naruto Shippuden',ARRAY['Action','Adventure'],2007,98,NULL,'500 Episodes','leaf',ARRAY['Akatsuki','Shonen','Ninja'],'Naruto returns after training to face the Akatsuki and protect the ninja world.','22R0j8UKRzY','Studio Pierrot',2),
+
+(20,'anime','Bleach',ARRAY['Action','Supernatural'],2004,95,NULL,'366 Episodes','flame',ARRAY['Soul Reapers','Shonen','Spirits'],'Ichigo Kurosaki gains Soul Reaper powers and battles evil spirits called Hollows.','OFHqL5hY3qg','Studio Pierrot',3),
+
+(21,'anime','Bleach: Thousand-Year Blood War',ARRAY['Action','Fantasy'],2022,98,NULL,'TV Series','flame',ARRAY['Soul Society','War','Shonen'],'The final battle between Soul Reapers and the Quincy begins.','78WIYzX_m98','Studio Pierrot',4),
+
+(22,'anime','Dragon Ball',ARRAY['Adventure','Comedy'],1986,92,NULL,'153 Episodes','zap',ARRAY['Martial Arts','Classic','Shonen'],'Young Goku begins his legendary adventure in search of the Dragon Balls.','s36szNpqix4','Toei Animation',5),
+
+(23,'anime','Dragon Ball Z',ARRAY['Action','Adventure'],1989,98,NULL,'291 Episodes','zap',ARRAY['Saiyan','Shonen','Action'],'Goku defends Earth against increasingly powerful enemies.','Byo4rgMHUM4','Toei Animation',6),
+
+(24,'anime','Dragon Ball Super',ARRAY['Action','Fantasy'],2015,94,NULL,'131 Episodes','zap',ARRAY['Tournament','Gods','Saiyan'],'Goku reaches new heights of power against gods and universes.','FN57gmQlmLU','Toei Animation',7),
+
+(25,'anime','One Punch Man',ARRAY['Action','Comedy'],2015,96,NULL,'TV Series','zap',ARRAY['Hero','Comedy','Action'],'A hero who defeats every enemy with one punch searches for a real challenge.','Poo5lqoWSGw','Madhouse',0),
+
+(26,'anime','Mob Psycho 100',ARRAY['Action','Comedy'],2016,95,NULL,'TV Series','ghost',ARRAY['Psychic','Comedy','Supernatural'],'A powerful psychic struggles to live a normal teenage life.','Bw-5Lka7gPE','Bones',1),
+
+(27,'anime','Black Clover',ARRAY['Action','Fantasy'],2017,94,NULL,'170 Episodes','leaf',ARRAY['Magic','Shonen','Adventure'],'Asta aims to become the Wizard King despite having no magic.','PrgxJ1_sUcs','Studio Pierrot',2),
+
+(28,'anime','Fire Force',ARRAY['Action','Fantasy'],2019,93,NULL,'TV Series','flame',ARRAY['Fire','Supernatural','Shonen'],'Special Fire Force soldiers battle mysterious human combustion incidents.','JBqxVX_LXvk','David Production',3),
+
+(29,'anime','Dr. Stone',ARRAY['Adventure','Sci-Fi'],2019,95,NULL,'TV Series','leaf',ARRAY['Science','Survival','Adventure'],'A scientific genius rebuilds civilization thousands of years after humanity turns to stone.','yDdMuxGKIYs','TMS Entertainment',4),
+
+(30,'anime','Death Note',ARRAY['Mystery','Thriller'],2006,99,NULL,'37 Episodes','ghost',ARRAY['Psychological','Crime','Supernatural'],'A student discovers a notebook that can kill anyone whose name is written inside it.','NlJZ-YgAt-c','Madhouse',5)
+
+ON CONFLICT (id) DO UPDATE SET
+type=EXCLUDED.type,
+name=EXCLUDED.name,
+genre=EXCLUDED.genre,
+year=EXCLUDED.year,
+match=EXCLUDED.match,
+duration=EXCLUDED.duration,
+episodes=EXCLUDED.episodes,
+glyph=EXCLUDED.glyph,
+tags=EXCLUDED.tags,
+syn=EXCLUDED.syn,
+youtube_id=EXCLUDED.youtube_id,
+studio=EXCLUDED.studio,
+palette_seed=EXCLUDED.palette_seed;
 
